@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import ProfileStarfield from "./ProfileStarfield.jsx";
+import ParticleBackground2 from "./BackgroundStarField.jsx";
 
 const PROFILE_ID = "699e486408e61a687b7dd11e";
 const PROFILE_URL = `https://cosmate.app/profile/${PROFILE_ID}`;
@@ -103,17 +104,6 @@ const FEATURES = [
    },
 ];
 
-const isFuturePost = (post) => {
-   if (post?.queued || post?.status === "queued") return true;
-   if (!post?.postDate) return false;
-   const postTime = new Date(post.postDate).getTime();
-   if (Number.isNaN(postTime)) return false;
-   return postTime > Date.now();
-};
-
-const truncateText = (text, maxLength = 21) =>
-   text && text.length > maxLength ? `${text.slice(0, maxLength - 3)}...` : text;
-
 function App() {
    const [activeTheme, setActiveTheme] = useState("obsidian");
    const [votes, setVotes] = useState(3);
@@ -132,18 +122,6 @@ function App() {
 
    const theme = THEMES[activeTheme];
 
-   const handleLabelSelect = (label) => {
-      setClickedLabel(label);
-      setSelectedLabels((prev) =>
-         prev.includes(label)
-            ? prev.filter((item) => item !== label)
-            : [...prev, label],
-      );
-      setTimeout(() => {
-         setClickedLabel((current) => (current === label ? "" : current));
-      }, 220);
-   };
-
    return (
       <div
          className="min-h-screen w-full px-5 py-12 text-zinc-100 transition-[background] duration-300"
@@ -154,36 +132,65 @@ function App() {
             "--surface": theme.surface,
          }}
       >
+         <ParticleBackground2 />
+
          <style>{`
-            @keyframes cosmateFloat {
-               0%, 100% { transform: translateY(0px); }
-               50% { transform: translateY(-7px); }
-            }
             @keyframes cosmateRainbow {
-               0% { background-position: 0% 50%; }
-               50% { background-position: 100% 50%; }
-               100% { background-position: 0% 50%; }
+               0% {
+                  background-position: 0% 50%;
+               }
+               50% {
+                  background-position: 100% 50%;
+               }
+               100% {
+                  background-position: 0% 50%;
+               }
             }
+
             @keyframes cosmateAura {
-               0%, 100% { transform: scale(0.97); opacity: 0.8; }
-               50% { transform: scale(1.08); opacity: 1; }
+               0%,
+               100% {
+                  opacity: 0.55;
+                  transform: scale(0.98);
+               }
+               50% {
+                  opacity: 0.95;
+                  transform: scale(1.04);
+               }
             }
-            @keyframes cosmateShine {
-               0% { left: -65%; }
-               55%, 100% { left: 145%; }
-            }
+
             @keyframes cosmateSparkle {
-               0%, 100% { transform: scale(0.45) rotate(0deg); opacity: 0.25; }
-               50% { transform: scale(1.35) rotate(180deg); opacity: 1; }
+               0%,
+               100% {
+                  opacity: 0.35;
+                  transform: scale(0.75) rotate(0deg);
+               }
+               50% {
+                  opacity: 1;
+                  transform: scale(1.25) rotate(18deg);
+               }
             }
-            @keyframes cosmateChipBounce {
-               0% { transform: scale(1); }
-               50% { transform: scale(1.14); }
-               100% { transform: scale(1.04); }
+
+            @keyframes cosmateShine {
+               0% {
+                  left: -60%;
+                  opacity: 0;
+               }
+               25% {
+                  opacity: 1;
+               }
+               65% {
+                  left: 120%;
+                  opacity: 0;
+               }
+               100% {
+                  left: 120%;
+                  opacity: 0;
+               }
             }
          `}</style>
 
-         <div className="mx-auto max-w-5xl">
+         <div className="mx-auto z-50 max-w-5xl">
             {/* HERO & PROFILE SANDBOX */}
             <header className="mb-14 text-center">
                <div className="mb-2 flex justify-center">
@@ -226,7 +233,7 @@ function App() {
                            "linear-gradient(120deg, #ff2a55, #ff9900, #ffee00, #00ff66, #00d2ff, #7b2cbf)",
                      }}
                   >
-                     <div className="rounded-[14px] bg-[#08080e]/95 px-6 py-5 text-center backdrop-blur-md">
+                     <div className="rounded-[14px] bg-[#08080e]/92 px-6 py-5 text-center backdrop-blur-md">
                         <p
                            className="mb-4 text-lg font-extrabold tracking-tight text-white sm:text-xl"
                            style={{
@@ -495,33 +502,37 @@ function App() {
                      Platform Features
                   </h2>
                </div>
-               <span className="mb-6 inline-block rounded-full border border-white/15 bg-white/5 px-3.5 py-1 text-xs font-extrabold tracking-[0.12em] text-[var(--accent)]">
-                  FIRST WAVE CREATOR ONBOARDING
-               </span>
 
-               <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+               <div className="relative backdrop-blur-md z-50">
+                  <span className="mb-6 inline-block rounded-full border border-white/15 bg-white/5 px-3.5 py-1 text-xs font-extrabold tracking-[0.12em] text-[var(--accent)]">
+                     FIRST WAVE CREATOR ONBOARDING
+                  </span>
+               </div>
+
+               <div className="relative z-50 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
                   {FEATURES.map((item) => (
                      <article
                         key={item.title}
                         className="
-                  flex
-                  h-[490px]
-                  flex-col
-                  gap-2.5
-                  overflow-hidden
-                  rounded-2xl
-                  border
-                  border-white/10
-                  p-6
-                  transition
-                  duration-200
-                  hover:-translate-y-1
-                  hover:border-[var(--accent)]
-                "
-                        style={{ background: "var(--surface)" }}
+                          flex
+                          min-h-[460px]
+                          flex-col
+                          gap-2.5
+                          overflow-hidden
+                          rounded-2xl
+                          border
+                          border-white/10
+                          p-6
+                          text-left
+                          transition
+                          duration-200
+                          hover:-translate-y-1
+                          hover:border-[var(--accent)]
+                           backdrop-blur-xs
+                        "
                      >
                         {item.video ? (
-                           <div className="-mx-6 -mt-6 mb-2 overflow-hidden border-b border-white/10 bg-black/60">
+                           <div className="-mx-6 -mt-6 mb-2 h-48 overflow-hidden border-b border-white/10 bg-black/60">
                               <video
                                  src={item.video}
                                  poster={item.videoPoster}
@@ -529,17 +540,17 @@ function App() {
                                  loop
                                  muted
                                  playsInline
-                                 className="h-auto w-full object-cover object-top"
+                                 className="h-full w-full object-cover object-top"
                               />
                            </div>
                         ) : (
                            item.image && (
-                              <div className="-mx-6 -mt-6 mb-2 overflow-hidden border-b border-white/10 bg-black/60">
+                              <div className="-mx-6 -mt-6 mb-2 h-48 overflow-hidden border-b border-white/10 bg-black/60">
                                  <img
                                     src={item.image}
                                     alt={item.imageAlt || item.title}
-                                    loading="lazy"
-                                    className="h-auto w-full object-cover object-top transition duration-300 hover:scale-[1.02]"
+                                    loading="eager"
+                                    className="h-full w-full object-cover object-top transition duration-300 hover:scale-[1.02]"
                                  />
                               </div>
                            )
