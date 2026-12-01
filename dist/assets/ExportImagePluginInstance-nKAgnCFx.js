@@ -1,1 +1,0 @@
-var e=class{#e;constructor(e){this.#e=e}async export(e,t){let n={supported:!1};return e===`image`&&(n.supported=!0,n.blob=await this.#t(t)),n}async#t(e){let t=this.#e.canvas.domElement;if(t)return new Promise(n=>{t.toBlob(e=>{n(e||void 0)},e.type??`image/png`,e.quality)})}};export{e as ExportImagePluginInstance};
