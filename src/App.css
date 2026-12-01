@@ -1,0 +1,228 @@
+.profile-feed-embed {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.feed-banner-rainbow {
+  width: min(100%, 420px);
+  align-self: center;
+  padding: 0.55rem 1.25rem;
+  border-radius: 10px;
+  border: 1px solid #ffffff;
+  background: linear-gradient(120deg, #16a34a, #38bdf8, #c084fc, #f472b6);
+  background-size: 240% 240%;
+  animation: rainbowFlow 5s linear infinite;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+
+.feed-banner-title {
+  margin: 0;
+  text-align: center;
+  font-size: clamp(1.35rem, 3vw, 1.8rem);
+  font-weight: 800;
+  color: #ffffff;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
+}
+
+.feed-controls-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.feed-persona-edit {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  flex: 1 1 190px;
+}
+
+.feed-persona-edit label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.feed-persona-edit input {
+  width: 100%;
+  padding: 0.5rem 0.75rem;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(5, 5, 8, 0.75);
+  color: #ffffff;
+  font-size: 0.86rem;
+}
+
+.feed-actions-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.mini-toggle-btn {
+  padding: 0.48rem 0.75rem;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.06);
+  color: #e4e4ec;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.mini-toggle-btn:hover {
+  border-color: var(--accent);
+}
+
+.feed-labels-strip {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  overflow-x: auto;
+  padding: 0.65rem 0.75rem;
+  border-radius: 14px;
+  background: rgba(0, 0, 0, 0.38);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.feed-label-chip {
+  flex-shrink: 0;
+  padding: 0.38rem 0.85rem;
+  border-radius: 999px;
+  border: 1px solid #ffffff;
+  background: transparent;
+  color: #f4f4f6;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    transform 0.18s ease,
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.feed-label-chip:hover {
+  transform: scale(1.08);
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #09090b;
+}
+
+.feed-label-chip.is-active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #09090b;
+  font-weight: 800;
+  transform: scale(1.04);
+}
+
+.feed-label-chip.is-bouncing {
+  animation: chipBounce 0.2s ease;
+}
+
+.feed-clear-chip {
+  flex-shrink: 0;
+  padding: 0.38rem 0.75rem;
+  border-radius: 999px;
+  border: 1px dashed rgba(255, 255, 255, 0.35);
+  background: rgba(255, 255, 255, 0.06);
+  color: #e4e4ec;
+  font-size: 0.76rem;
+  cursor: pointer;
+}
+
+.feed-posts-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  max-height: 310px;
+  overflow-y: auto;
+  padding-right: 0.25rem;
+}
+
+.feed-post-item {
+  padding: 0.9rem 1rem;
+  border-radius: 14px;
+  background: rgba(8, 8, 12, 0.65);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.feed-post-meta {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.76rem;
+  color: #a1a1aa;
+  margin-bottom: 0.3rem;
+}
+
+.feed-post-author {
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.feed-queued-tag {
+  padding: 0.12rem 0.45rem;
+  border-radius: 999px;
+  background: rgba(250, 204, 21, 0.18);
+  border: 1px solid rgba(250, 204, 21, 0.5);
+  color: #fde047;
+  font-size: 0.7rem;
+  font-weight: 700;
+}
+
+.feed-post-likes {
+  margin-left: auto;
+}
+
+.feed-post-title {
+  margin: 0 0 0.25rem;
+  font-size: 0.98rem;
+  color: #ffffff;
+}
+
+.feed-post-body {
+  margin: 0 0 0.55rem;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: #c7c7d1;
+}
+
+.feed-post-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.feed-mini-tag {
+  font-size: 0.72rem;
+  color: var(--accent);
+  background: rgba(255, 255, 255, 0.05);
+  padding: 0.15rem 0.5rem;
+  border-radius: 6px;
+}
+
+@keyframes chipBounce {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.14);
+  }
+  100% {
+    transform: scale(1.04);
+  }
+}
+
+@keyframes rainbowSweep {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(50%);
+  }
+}
